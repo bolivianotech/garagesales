@@ -20,6 +20,8 @@ on conflict (id) do update set
   raw_user_meta_data = excluded.raw_user_meta_data,
   updated_at = now();
 
+select set_config('app.allow_role_change', 'on', true);
+
 insert into public.profiles (id, name, phone, role, suspended) values
   ('10000000-0000-4000-8000-000000000001', 'Admin Demo', '70000001', 'admin', false),
   ('10000000-0000-4000-8000-000000000002', 'Valeria Vendedora', '70000002', 'seller', false),
