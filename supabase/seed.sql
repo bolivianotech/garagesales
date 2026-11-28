@@ -102,4 +102,54 @@ where id in (
   '30000000-0000-4000-8000-000000000007'
 );
 
+-- Un pedido ficticio pagado para recorrer comprobante e interfaz de retiros.
+insert into public.orders (id, buyer_id, total_cents, expires_at)
+values (
+  '40000000-0000-4000-8000-000000000001',
+  '10000000-0000-4000-8000-000000000003',
+  4000,
+  now() + interval '24 hours'
+)
+on conflict (id) do nothing;
+
+insert into public.order_items (id, order_id, product_id, store_id, sku, title, image_path, qty, unit_price_cents)
+values (
+  '41000000-0000-4000-8000-000000000001',
+  '40000000-0000-4000-8000-000000000001',
+  '30000000-0000-4000-8000-000000000007',
+  '20000000-0000-4000-8000-000000000001',
+  'DEMO-OTROS-001',
+  'Set de tazas de cerámica',
+  '20000000-0000-4000-8000-000000000001/30000000-0000-4000-8000-000000000007/otros.svg',
+  1,
+  4000
+)
+on conflict (id) do nothing;
+
+insert into public.payments (id, order_id, bank_qr_id, amount_cents, status, description)
+values (
+  '42000000-0000-4000-8000-000000000001',
+  '40000000-0000-4000-8000-000000000001',
+  'DEMO-QR-0001',
+  4000,
+  'pending',
+  'Pago ficticio de demostración local'
+)
+on conflict (id) do nothing;
+
+select public.confirm_payment(
+  '40000000-0000-4000-8000-000000000001',
+  'DEMO-QR-0001',
+  4000,
+  'Camila Compradora',
+  '001',
+  '****0003',
+  now(),
+  '{"demo":true}'::jsonb
+);
+
+-- Mantiene el stock de muestra estable al volver a cargar el seed.
+update public.products set stock = 1
+where id = '30000000-0000-4000-8000-000000000007';
+
 commit;
