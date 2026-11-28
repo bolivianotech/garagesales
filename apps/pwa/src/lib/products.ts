@@ -66,6 +66,10 @@ export function validateProduct(i: ProductInput): string[] {
 }
 
 export function imageUrl(path: string): string {
+  const demoImage = path.split('/').pop()
+  if (demoImage && ['ropa.svg', 'calzado.svg', 'accesorios.svg', 'hogar.svg', 'computacion.svg', 'audio.svg', 'otros.svg'].includes(demoImage)) {
+    return `/demo/${demoImage}`
+  }
   return supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl
 }
 
