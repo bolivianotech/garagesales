@@ -1,6 +1,10 @@
 # Configuración mínima para la CLI de Supabase (supabase link --project-ref pfhgqoeobboriounehat)
 project_id = "garajesales"
 
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
 [auth]
 site_url = "http://localhost:5173"
 enable_signup = true
